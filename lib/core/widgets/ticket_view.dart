@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ticket_app/core/res/styles/app_styles.dart';
+import 'package:ticket_app/core/widgets/app_column_text_layout.dart';
 import 'package:ticket_app/core/widgets/app_layoutbuilder_widget.dart';
 import 'package:ticket_app/core/widgets/big_circle.dart';
 import 'package:ticket_app/core/widgets/big_dot.dart';
@@ -7,7 +8,9 @@ import 'package:ticket_app/core/widgets/text_style_fourth.dart';
 import 'package:ticket_app/core/widgets/text_style_third.dart';
 
 class TicketView extends StatelessWidget {
-  const TicketView({super.key});
+  final Map<String, dynamic> ticket;
+  final bool wholeScreen;
+  const TicketView({super.key, required this.ticket, this.wholeScreen = false});
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +19,9 @@ class TicketView extends StatelessWidget {
 
     return SizedBox(
       width: screenWidth * 0.85,
-      height: screenHeight * 0.21,
+      height: screenHeight * 0.22,
       child: Container(
-        margin: EdgeInsets.only(right: 16),
+        margin: EdgeInsets.only(right: wholeScreen ? 0 : 16),
         child: Column(
           children: [
             // blue part of the ticket
@@ -36,7 +39,7 @@ class TicketView extends StatelessWidget {
                   // Show departure and destination with icons first line
                   Row(
                     children: [
-                      const TextStyleThird(text: "NBI"),
+                      TextStyleThird(text: ticket["from"]["code"]),
                       Expanded(child: Container()),
                       const BigDot(),
                       Expanded(
@@ -60,18 +63,18 @@ class TicketView extends StatelessWidget {
                       ),
                       const BigDot(),
                       Expanded(child: Container()),
-                      const TextStyleThird(text: "ADD"),
+                      TextStyleThird(text: ticket["to"]["code"]),
                     ],
                   ),
                   const SizedBox(height: 3),
                   // Show departure and destination names with time
                   Row(
                     children: [
-                      const TextStyleFourth(text: "NAIROBI"),
+                      TextStyleFourth(text: ticket["from"]["name"]),
                       Expanded(child: Container()),
-                      const TextStyleFourth(text: "02H 15M"),
+                      TextStyleFourth(text: ticket["flying_time"]),
                       Expanded(child: Container()),
-                      const TextStyleFourth(text: "ADDIS ABABA"),
+                      TextStyleFourth(text: ticket["to"]["name"]),
                     ],
                   ),
                 ],
@@ -104,27 +107,25 @@ class TicketView extends StatelessWidget {
                 children: [
                   // Show departure and destination with icons first line
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const TextStyleThird(text: "1 MAY"),
-                      Expanded(child: Container()),
-
-                      const TextStyleThird(text: "08:00 AM"),
-                      Expanded(child: Container()),
-                      const TextStyleThird(text: "23"),
-                    ],
-                  ),
-                  const SizedBox(height: 3),
-                  // Show departure and destination names with time
-                  Row(
-                    children: [
-                      const TextStyleFourth(text: "DATE"),
-                      Expanded(child: Container()),
-                      const TextStyleFourth(
-                        text: "DEPARTURE TIME",
-                        
+                      AppColumnTextLayout(
+                        topText: ticket["date"],
+                        bottomText: "Date",
+                        alignment: CrossAxisAlignment.start,
                       ),
-                      Expanded(child: Container()),
-                      const TextStyleFourth(text: "NO."),
+
+                      AppColumnTextLayout(
+                        topText: ticket["departure_time"],
+                        bottomText: "Departure Time",
+                        alignment: CrossAxisAlignment.center,
+                      ),
+
+                      AppColumnTextLayout(
+                        topText: ticket["number"].toString(),
+                        bottomText: "Number",
+                        alignment: CrossAxisAlignment.end,
+                      ),
                     ],
                   ),
                 ],

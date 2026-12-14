@@ -8,6 +8,7 @@ class AppStyles {
   static Color bgColor = Color(0xFFEEEDF2);
   static Color ticketBlue = Color(0xFF526799);
   static Color ticketOrange = Color(0xFFF37B67);
+  static Color khakiColor = Color(0xFFD2BDB6);
   static TextStyle textStyle = TextStyle(
     fontSize: 16,
     color: textColor,
