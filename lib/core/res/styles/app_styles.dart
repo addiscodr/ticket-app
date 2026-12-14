@@ -4,11 +4,13 @@ Color primary = const Color(0xFF687DAF);
 
 class AppStyles {
   static Color primaryColor = primary;
-  static Color textColor = Color(0xFF3B3B3B);
-  static Color bgColor = Color(0xFFEEEDF2);
-  static Color ticketBlue = Color(0xFF526799);
-  static Color ticketOrange = Color(0xFFF37B67);
-  static Color khakiColor = Color(0xFFD2BDB6);
+  static Color textColor = const Color(0xFF3B3B3B);
+  static Color bgColor = const Color(0xFFEEEDF2);
+  static Color ticketBlue = const Color(0xFF526799);
+  static Color ticketOrange = const Color(0xFFF37B67);
+  static Color khakiColor = const Color(0xFFD2BDB6);
+  static Color planeColor = const Color(0xFFBFC2DF);
+  static Color findTicketColor = const Color(0xD91130CE);
   static TextStyle textStyle = TextStyle(
     fontSize: 16,
     color: textColor,
