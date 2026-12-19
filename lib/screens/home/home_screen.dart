@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ticket_app/core/res/media.dart';
 import 'package:ticket_app/core/res/styles/app_styles.dart';
 import 'package:ticket_app/core/utils/all_json.dart';
+import 'package:ticket_app/core/utils/app_routes.dart';
 import 'package:ticket_app/core/widgets/app_double_text.dart';
 import 'package:ticket_app/core/widgets/ticket_view.dart';
 import 'package:ticket_app/screens/home/widgets/hotels.dart';
@@ -15,8 +16,8 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppStyles.bgColor,
       body: ListView(
-        children: [
-          const SizedBox(height: 40),
+        padding: EdgeInsets.only(top: 40, bottom: 20),
+        children: [          
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
@@ -61,6 +62,7 @@ class HomeScreen extends StatelessWidget {
                         FluentSystemIcons.ic_fluent_search_regular,
                         color: Color(0xFfBFC205),
                       ),
+                      SizedBox(width: 10,),
                       Text("Search"),
                     ],
                   ),
@@ -69,7 +71,8 @@ class HomeScreen extends StatelessWidget {
                 AppDoubleText(
                   bigText: "Upcoming Flights",
                   smallText: "View All",
-                  func: () => Navigator.pushNamed(context, "/all_tickets"),
+                  func: () =>
+                      Navigator.pushNamed(context, AppRoutes.allTickets),
                 ),
                 const SizedBox(height: 20),
                 SingleChildScrollView(
@@ -85,7 +88,9 @@ class HomeScreen extends StatelessWidget {
                 AppDoubleText(
                   bigText: "Hotels",
                   smallText: "View All",
-                  func: () {},
+                  func: () {
+                    Navigator.pushNamed(context, AppRoutes.allHotels);
+                  },
                 ),
                 const SizedBox(height: 20),
                 SingleChildScrollView(

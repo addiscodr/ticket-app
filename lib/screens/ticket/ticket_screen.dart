@@ -3,14 +3,33 @@ import 'package:flutter/material.dart';
 import 'package:ticket_app/core/res/media.dart';
 import 'package:ticket_app/core/res/styles/app_styles.dart';
 import 'package:ticket_app/core/utils/all_json.dart';
+import 'package:ticket_app/core/utils/app_routes.dart';
 import 'package:ticket_app/core/widgets/app_column_text_layout.dart';
 import 'package:ticket_app/core/widgets/app_layoutbuilder_widget.dart';
 import 'package:ticket_app/core/widgets/ticket_view.dart';
 import 'package:ticket_app/screens/search/widgets/app_ticket_tabs.dart';
 import 'package:ticket_app/screens/ticket/widgets/ticket_positioned_circle.dart';
 
-class TicketScreen extends StatelessWidget {
+class TicketScreen extends StatefulWidget {
+
   const TicketScreen({super.key});
+
+  @override
+  State<TicketScreen> createState() => _TicketScreenState();
+}
+
+class _TicketScreenState extends State<TicketScreen> {
+  late int ticketIndex = 0;
+
+  @override
+  void didChangeDependencies() {
+    if (ModalRoute.of(context)!.settings.arguments != null) {
+      var args = ModalRoute.of(context)!.settings.arguments as Map;
+      ticketIndex = args["index"];
+    }
+
+    super.didChangeDependencies();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +38,7 @@ class TicketScreen extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.pushNamed(context, AppRoutes.homePage);
           },
           icon: const Icon(Icons.arrow_back_ios_new),
         ),
@@ -30,14 +49,17 @@ class TicketScreen extends StatelessWidget {
       body: Stack(
         children: [
           ListView(
-            padding: EdgeInsets.symmetric(horizontal: 20, ),
+            padding: EdgeInsets.symmetric(horizontal: 20),
             children: [
               AppTicketTabs(firstTab: "Upcoming", secondTab: "Previous"),
               const SizedBox(height: 20),
               // black and white ticket
               Container(
                 padding: const EdgeInsets.only(left: 16),
-                child: TicketView(ticket: ticketList[0], isColor: true),
+                child: TicketView(
+                  ticket: ticketList[ticketIndex],
+                  isColor: true,
+                ),
               ),
               const SizedBox(height: 1),
               Container(
@@ -121,7 +143,7 @@ class TicketScreen extends StatelessWidget {
                         ),
 
                         const AppColumnTextLayout(
-                          topText: "\$249.99",
+                          topText: "\$245.99",
                           bottomText: "Price",
                           alignment: CrossAxisAlignment.end,
                           isColor: true,
@@ -168,7 +190,7 @@ class TicketScreen extends StatelessWidget {
               // colorful ticket
               Container(
                 padding: const EdgeInsets.only(left: 16),
-                child: TicketView(ticket: ticketList[0]),
+                child: TicketView(ticket: ticketList[ticketIndex]),
               ),
             ],
           ),
